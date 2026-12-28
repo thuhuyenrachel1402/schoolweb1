@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trường THPT Lê Duẩn</title>
+  <style>
+    /* 1. Bảng màu & biến dùng chung */
+    :root {
+      --navy: #0b3c5d;
+      --navy-dark: #07283f;
+      --blue-accent: #1d6fa5;
+      --union-blue: #0077b6;
+      --union-bg: #eef7fc;
+      --gold: #f4a261;
+      --text-main: #1f2933;
+      --text-muted: #52606d;
+      --surface-alt: #f4f7fa;
+      --white: #ffffff;
+    }
+
+    /* 2. Reset cơ bản & cuộn trang */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      color: var(--text-main);
+      background-color: var(--white);
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* 3. Thanh điều hướng (Header) */
+    .site-header {
+      background-color: var(--navy);
+      color: var(--white);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+    }
+
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand {
+      color: var(--gold);
+      font-weight: 700;
+      font-size: 1.15rem;
+      text-decoration: none;
+      letter-spacing: 0.5px;
+    }
+
+    .nav-menu {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .nav-menu a {
+      color: var(--white);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: color 0.2s ease;
+    }
+
+    .nav-menu a:hover {
+      color: var(--gold);
+    }
+
+    /* 4. Banner chào mừng (Hero) */
+    .hero {
+      background: linear-gradient(135deg, var(--navy-dark), var(--blue-accent));
+      color: var(--white);
+      text-align: center;
+      padding: 96px 20px;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background-color: rgba(255, 255, 255, 0.15);
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      font-size: 2.35rem;
+      margin-bottom: 12px;
+    }
+
+    .hero-slogan,
+    .hero p {
+      font-size: 1.08rem;
+      margin-bottom: 26px;
+      opacity: 0.96;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      background-color: var(--gold);
+      color: var(--navy-dark);
+      font-weight: 700;
+      text-decoration: none;
+      padding: 12px 24px;
+      border-radius: 6px;
+      transition: transform 0.2s ease, filter 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      filter: brightness(0.95);
+      transform: translateY(-2px);
+    }
+
+    /* 5. Bố cục các mục (Sections) */
+    .section {
+      padding: 72px 0;
+    }
+
+    .section-alt {
+      background-color: var(--surface-alt);
+    }
+
+    .section-title {
+      text-align: center;
+      color: var(--navy);
+      font-size: 1.85rem;
+      margin-bottom: 12px;
+    }
+
+    .section-desc {
+      text-align: center;
+      color: var(--text-muted);
+      max-width: 720px;
+      margin: 0 auto 36px;
+    }
+
+    /* 6. Lưới 3 cột: Giới thiệu & Hoạt động - Phong trào */
+    .stats-grid,
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 24px;
+    }
+
+    .stat-card,
+    .activity-card {
+      background-color: var(--white);
+      border-radius: 10px;
+      padding: 24px;
+      border-top: 4px solid var(--navy);
+      box-shadow: 0 4px 14px rgba(11, 60, 93, 0.07);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .stat-card:hover,
+    .activity-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 20px rgba(11, 60, 93, 0.12);
+    }
+
+    .stat-card {
+      text-align: center;
+    }
+
+    .stat-number {
+      display: block;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--union-blue);
+      margin-bottom: 6px;
+    }
+
+    .stat-label {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .activity-card h3 {
+      color: var(--navy);
+      margin-bottom: 10px;
+      font-size: 1.15rem;
+    }
+
+    .activity-card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    /* 7. Khu vực Đoàn Thanh niên */
+    .youth-union-box {
+      background-color: var(--union-bg);
+      border-left: 6px solid var(--union-blue);
+      border-radius: 10px;
+      padding: 32px;
+    }
+
+    .youth-title {
+      color: var(--union-blue);
+      font-size: 1.65rem;
+      margin-bottom: 10px;
+    }
+
+    .youth-lead {
+      margin-bottom: 16px;
+      color: var(--text-main);
+    }
+
+    .youth-list {
+      margin-top: 12px;
+      padding-left: 20px;
+    }
+
+    .youth-list li {
+      margin-bottom: 10px;
+    }
+
+    /* 8. Chân trang (Footer) */
+    .site-footer {
+      background-color: var(--navy);
+      color: var(--white);
+      padding: 32px 0;
+      text-align: center;
+    }
+
+    .footer-inner p,
+    .site-footer p {
+      margin-bottom: 6px;
+      font-size: 0.92rem;
+    }
+
+    .copyright {
+      opacity: 0.8;
+      margin-top: 8px;
+    }
+
+    /* 9. Tối ưu cho màn hình nhỏ (điện thoại) */
+    @media (max-width: 600px) {
+      .header-inner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .nav-menu {
+        gap: 12px 16px;
+      }
+
+      .hero {
+        padding: 68px 16px;
+      }
+
+      .hero h1 {
+        font-size: 1.8rem;
+      }
+
+      .section {
+        padding: 52px 0;
+      }
+
+      .youth-union-box {
+        padding: 22px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#" class="brand">THPT LÊ DUẨN</a>
+      <nav class="nav-menu" aria-label="Điều hướng chính">
+        <a href="#gioi-thieu">Giới thiệu</a>
+        <a href="#hoat-dong">Hoạt động - Phong trào</a>
+        <a href="#doan">Đoàn Thanh niên</a>
+        <a href="#lien-he">Liên hệ</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <p class="hero-tag">Cổng thông tin giới thiệu nhà trường</p>
+        <h1>Trường THPT Lê Duẩn</h1>
+        <p class="hero-slogan">Truyền thống – Kỷ cương – Sáng tạo – Phát triển</p>
+        <a href="#gioi-thieu" class="btn-primary">Khám phá về trường</a>
+      </div>
+    </section>
+
+    <section id="gioi-thieu" class="section">
+      <div class="container">
+        <h2 class="section-title">Giới thiệu về trường</h2>
+        <p class="section-desc">
+          Trường THPT Lê Duẩn là ngôi trường giàu truyền thống dạy tốt, học tốt,
+          chú trọng bồi dưỡng tri thức, rèn luyện đạo đức và phát triển kỹ năng toàn diện cho học sinh.
+        </p>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <span class="stat-number">35+</span>
+            <span class="stat-label">Năm xây dựng và phát triển</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-number">1.500+</span>
+            <span class="stat-label">Học sinh đang theo học</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-number">90+</span>
+            <span class="stat-label">Cán bộ, giáo viên tâm huyết</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="hoat-dong" class="section section-alt">
+      <div class="container">
+        <h2 class="section-title">Hoạt động - Phong trào</h2>
+        <p class="section-desc">
+          Đa dạng sân chơi học thuật, văn hóa, thể thao và trải nghiệm sáng tạo suốt năm học.
+        </p>
+
+        <div class="cards-grid">
+          <article class="activity-card">
+            <h3>Hội trại 26/3</h3>
+            <p>
+              Hoạt động truyền thống chào mừng Ngày thành lập Đoàn với thi cắm trại,
+              văn nghệ, trò chơi tập thể và giao lưu giữa các chi đoàn.
+            </p>
+          </article>
+
+          <article class="activity-card">
+            <h3>Hội khỏe Phù Đổng</h3>
+            <p>
+              Các giải đấu bóng đá, cầu lông, bóng chuyền, điền kinh giúp học sinh
+              rèn luyện thể lực, tinh thần đồng đội và ý chí bền bỉ.
+            </p>
+          </article>
+
+          <article class="activity-card">
+            <h3>Học tập &amp; Nghiên cứu khoa học</h3>
+            <p>
+              Đội tuyển học sinh giỏi các môn văn hóa, phong trào STEM và ngày hội sáng tạo
+              khuyến khích tư duy phản biện và ứng dụng thực tiễn.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="doan" class="section">
+      <div class="container">
+        <div class="youth-union-box">
+          <h2 class="youth-title">Đoàn Thanh niên Cộng sản Hồ Chí Minh</h2>
+          <p class="youth-lead">
+            Đoàn trường là lực lượng nòng cốt phát huy tinh thần xung kích, tình nguyện
+            và sáng tạo của đoàn viên, thanh niên Trường THPT Lê Duẩn.
+          </p>
+
+          <ul class="youth-list">
+            <li>
+              <strong>Tiếp sức mùa thi:</strong> Hỗ trợ nước uống, hướng dẫn phòng thi và
+              động viên thí sinh trong các kỳ thi quan trọng.
+            </li>
+            <li>
+              <strong>Chiến dịch Hoa phượng đỏ:</strong> Tham gia dọn vệ sinh môi trường,
+              trồng cây xanh và các hoạt động an sinh xã hội tại địa phương.
+            </li>
+            <li>
+              <strong>Câu lạc bộ học sinh:</strong> Sinh hoạt định kỳ các CLB Văn nghệ,
+              Thể thao, Ngoại ngữ và Kỹ năng sống.
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="lien-he" class="site-footer">
+    <div class="container footer-inner">
+      <p><strong>Trường THPT Lê Duẩn</strong></p>
+      <p>Địa chỉ: Cập nhật địa chỉ cơ sở trường của bạn | Email: lienhe@thptleduan.edu.vn</p>
+      <p class="copyright">© 2026 Trường THPT Lê Duẩn.</p>
+    </div>
+  </footer>
+</body>
+</html>
